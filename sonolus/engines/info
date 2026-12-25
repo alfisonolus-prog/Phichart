@@ -1,0 +1,40 @@
+{
+  "searches": [
+    {
+      "type": "quick",
+      "title": "Cari Engine",
+      "icon": "search",
+      "requireConfirmation": false,
+      "options": [
+        {
+          "query": "keywords",
+          "name": "Nama Engine / Pembuat",
+          "type": "text",
+          "def": "",
+          "placeholder": "Contoh: Phigros...",
+          "limit": 100,
+          "shortcuts": []
+        },
+        {
+          "query": "category",
+          "name": "Tipe Engine",
+          "type": "select",
+          "def": 0,
+          "values": [
+            { "name": "all", "title": "Semua" },
+            { "name": "official", "title": "Official Style" },
+            { "name": "custom", "title": "Custom / Mod" }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Phigros Engine",
+      "icon": "engine",
+      "itemType": "engine",
+      "items": []
+    }
+  ]
+}
