@@ -1,0 +1,27 @@
+{
+  "item": {
+    "name": "phigros-skin",
+    "version": 4,
+    "title": "Phigros Skin",
+    "subtitle": "Phigros V3 Style",
+    "author": "Phigros Team",
+    "tags": [],
+    "thumbnail": {
+      "hash": "HASH_SHA1_SKIN_THUMB",
+      "url": "/Phigros-Chart-Server/repository/skin-thumb.png"
+    },
+    "data": {
+      "hash": "HASH_SHA1_SKIN_DATA",
+      "url": "/Phigros-Chart-Server/repository/SkinData"
+    },
+    "texture": {
+      "hash": "HASH_SHA1_SKIN_TEXTURE",
+      "url": "/Phigros-Chart-Server/repository/SkinTexture"
+    }
+  },
+  "description": "Skin resmi gaya Phigros V3 untuk Sonolus.",
+  "actions": [],
+  "hasCommunity": false,
+  "leaderboards": [],
+  "sections": []
+}
