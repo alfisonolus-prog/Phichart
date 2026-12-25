@@ -1,0 +1,15 @@
+{
+  "item": {
+    "name": "phigros-sfx",
+    "version": 5,
+    "title": "Phigros SFX",
+    "subtitle": "Default",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "thumbnail": { "hash": "", "url": "/repository/sfx-thumbnail.png" },
+    "data": { "hash": "", "url": "/repository/EffectData" },
+    "audio": { "hash": "", "url": "/repository/EffectAudio" }
+  },
+  "description": "Efek suara ketukan Phigros.",
+  "sections": []
+}
