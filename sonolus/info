@@ -1,0 +1,10 @@
+{
+  "title": "Phichart",
+  "description": "Server Custom Chart Phigros untuk Sonolus",
+  "hasAuthentication": false,
+  "hasMultiplayer": false,
+  "banner": {
+    "hash": "",
+    "url": "/repository/banner.png"
+  }
+}
