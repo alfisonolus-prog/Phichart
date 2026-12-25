@@ -1,0 +1,11 @@
+{
+  "searches": [],
+  "sections": [
+    {
+      "title": "Daftar partikel",
+      "icon": "partikel",
+      "itemType": "partikel",
+      "items": []
+    }
+  ]
+}
