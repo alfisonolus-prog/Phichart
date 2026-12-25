@@ -1,0 +1,63 @@
+{
+  "item": {
+    "name": "phigros",
+    "version": 13,
+    "title": "Phigros Engine",
+    "subtitle": "Custom Engine",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "skin": {
+      "name": "phigros-skin",
+      "version": 4,
+      "title": "Phigros Skin",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": { "hash": "", "url": "/repository/skin-thumbnail.png" },
+      "data": { "hash": "", "url": "/repository/SkinData" },
+      "texture": { "hash": "", "url": "/repository/SkinTexture" }
+    },
+    "background": {
+      "name": "phigros-bg",
+      "version": 2,
+      "title": "Phigros Background",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": { "hash": "", "url": "/repository/bg-thumbnail.png" },
+      "data": { "hash": "", "url": "/repository/BackgroundData" },
+      "image": { "hash": "", "url": "/repository/BackgroundImage" },
+      "configuration": { "hash": "", "url": "/repository/BackgroundConfiguration" }
+    },
+    "effect": {
+      "name": "phigros-sfx",
+      "version": 5,
+      "title": "Phigros SFX",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": { "hash": "", "url": "/repository/sfx-thumbnail.png" },
+      "data": { "hash": "", "url": "/repository/EffectData" },
+      "audio": { "hash": "", "url": "/repository/EffectAudio" }
+    },
+    "particle": {
+      "name": "phigros-particle",
+      "version": 3,
+      "title": "Phigros Particle",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": { "hash": "", "url": "/repository/particle-thumbnail.png" },
+      "data": { "hash": "", "url": "/repository/ParticleData" },
+      "texture": { "hash": "", "url": "/repository/ParticleTexture" }
+    },
+    "thumbnail": { "hash": "", "url": "/repository/engine-thumbnail.png" },
+    "playData": { "hash": "", "url": "/repository/EnginePlayData" },
+    "watchData": { "hash": "", "url": "/repository/EngineWatchData" },
+    "previewData": { "hash": "", "url": "/repository/EnginePreviewData" },
+    "tutorialData": { "hash": "", "url": "/repository/EngineTutorialData" },
+    "configuration": { "hash": "", "url": "/repository/EngineConfiguration" }
+  },
+  "description": "Mesin Phigros kustom.",
+  "sections": []
+}
