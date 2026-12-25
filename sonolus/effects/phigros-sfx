@@ -1,0 +1,15 @@
+{
+  "item": {
+    "name": "phigros-skin",
+    "version": 4,
+    "title": "Phigros Skin",
+    "subtitle": "Default",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "thumbnail": { "hash": "", "url": "/repository/skin-thumbnail.png" },
+    "data": { "hash": "", "url": "/repository/SkinData" },
+    "texture": { "hash": "", "url": "/repository/SkinTexture" }
+  },
+  "description": "Skin standar Phigros.",
+  "sections": []
+}
