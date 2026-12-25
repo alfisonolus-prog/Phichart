@@ -1,0 +1,20 @@
+{
+  "item": {
+    "name": "welcome-phichart",
+    "version": 1,
+    "title": "Selamat Datang di Phichart!",
+    "time": 1735171200000,
+    "author": "alfisonolus-prog",
+    "tags": [
+      { "title": "Pengumuman" }
+    ],
+    "thumbnail": {
+      "hash": "ISI_HASH_THUMBNAIL",
+      "url": "/assets/post-thumb.png"
+    }
+  },
+  "description": "Server custom chart Phigros untuk Sonolus. Selamat bermain!",
+  "hasCommunity": false,
+  "leaderboards": [],
+  "sections": []
+}
