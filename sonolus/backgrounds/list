@@ -1,0 +1,14 @@
+{
+  "pageCount": 1,
+  "items": [
+    {
+      "name": "phigros-bg",
+      "version": 2,
+      "title": "Phigros Background",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": { "hash": "", "url": "/repository/bg-thumbnail.png" }
+    }
+  ]
+}
