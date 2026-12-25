@@ -1,0 +1,16 @@
+{
+  "item": {
+    "name": "phigros-bg",
+    "version": 2,
+    "title": "Phigros Background",
+    "subtitle": "Default",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "thumbnail": { "hash": "", "url": "/repository/bg-thumbnail.png" },
+    "data": { "hash": "", "url": "/repository/BackgroundData" },
+    "image": { "hash": "", "url": "/repository/BackgroundImage" },
+    "configuration": { "hash": "", "url": "/repository/BackgroundConfiguration" }
+  },
+  "description": "Background standar Phigros.",
+  "sections": []
+}
