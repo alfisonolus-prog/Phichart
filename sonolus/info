@@ -1,0 +1,81 @@
+{
+  "title": "Phichart",
+  "description": "Server Phigros Custom & Official Charts di Sonolus.",
+  "buttons": [
+    {
+      "type": "post",
+      "title": "Info & Update",
+      "icon": "post",
+      "badgeCount": 1
+    },
+    {
+      "type": "level",
+      "title": "Daftar Chart (Levels)",
+      "icon": "level",
+      "badgeCount": 12
+    },
+    {
+      "type": "level",
+      "title": "Cari Chart (Filter)",
+      "icon": "search",
+      "infoType": "search"
+    },
+    {
+      "type": "playlist",
+      "title": "Koleksi & Acak (Playlists)",
+      "icon": "playlist",
+      "badgeCount": 3
+    },
+    {
+      "type": "engine",
+      "title": "Phigros Engine",
+      "icon": "engine",
+      "badgeCount": 1
+    },
+    {
+      "type": "skin",
+      "title": "Phigros Skin",
+      "icon": "skin",
+      "badgeCount": 1
+    },
+    {
+      "type": "background",
+      "title": "Backgrounds",
+      "icon": "background",
+      "badgeCount": 1
+    },
+    {
+      "type": "effect",
+      "title": "SFX Effects",
+      "icon": "effect",
+      "badgeCount": 1
+    },
+    {
+      "type": "particle",
+      "title": "Particles",
+      "icon": "particle",
+      "badgeCount": 1
+    },
+    {
+      "type": "configuration"
+    }
+  ],
+  "configuration": {
+    "options": [
+      {
+        "query": "server_lang",
+        "name": "Bahasa Server",
+        "type": "select",
+        "def": 0,
+        "values": [
+          { "name": "id", "title": "Indonesia" },
+          { "name": "en", "title": "English" }
+        ]
+      }
+    ]
+  },
+  "banner": {
+    "hash": "ISI_DENGAN_HASH_SHA1_BANNER_KAMU",
+    "url": "/Phigros-Chart-Server/repository/banner.png"
+  }
+}
