@@ -1,0 +1,41 @@
+{
+  "pageCount": 1,
+  "items": [
+    {
+      "name": "Phichart",
+      "version": 13,
+      "title": "Phigros Engine",
+      "subtitle": "Phichart",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "skin": { "name": "phigros-skin" },
+      "background": { "name": "default-bg" },
+      "effect": { "name": "phigros-sfx" },
+      "particle": { "name": "phigros-particle" },
+      "thumbnail": {
+        "hash": "ISI_HASH_THUMBNAIL",
+        "url": "https://github.io"
+      },
+      "data": {
+        "hash": "ISI_HASH_ENGINE_DATA",
+        "url": "https://github.io"
+      },
+      "tutorialData": {
+        "hash": "ISI_HASH_TUTORIAL_DATA",
+        "url": "https://github.io"
+      },
+      "previewData": {
+        "hash": "ISI_HASH_PREVIEW_DATA",
+        "url": "https://github.io"
+      },
+      "watchData": {
+        "hash": "ISI_HASH_WATCH_DATA",
+        "url": "https://github.io"
+      },
+      "configuration": {
+        "hash": "ISI_HASH_CONFIG",
+        "url": "https://github.io"
+      }
+    }
+  ]
+}
