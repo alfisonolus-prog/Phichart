@@ -3,8 +3,8 @@
   "sections": [
     {
       "title": "Daftar partikel",
-      "icon": "partikel",
-      "itemType": "partikel",
+      "icon": "particle",
+      "itemType": "particle",
       "items": []
     }
   ]
