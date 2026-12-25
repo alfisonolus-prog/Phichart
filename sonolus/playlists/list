@@ -1,0 +1,18 @@
+{
+  "pageCount": 1,
+  "items": [
+    {
+      "name": "phigros-main",
+      "version": 1,
+      "title": "Phigros Main Collection",
+      "subtitle": "Kumpulan Chart Pilihan",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "levels": [],
+      "thumbnail": {
+        "hash": "ISI_HASH_COVER_PLAYLIST",
+        "url": "/assets/playlist-thumb.png"
+      }
+    }
+  ]
+}
