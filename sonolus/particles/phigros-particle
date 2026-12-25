@@ -1,0 +1,15 @@
+{
+  "item": {
+    "name": "phigros-particle",
+    "version": 3,
+    "title": "Phigros Particle",
+    "subtitle": "Default",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "thumbnail": { "hash": "", "url": "/repository/particle-thumbnail.png" },
+    "data": { "hash": "", "url": "/repository/ParticleData" },
+    "texture": { "hash": "", "url": "/repository/ParticleTexture" }
+  },
+  "description": "Partikel efek hit Phigros.",
+  "sections": []
+}
