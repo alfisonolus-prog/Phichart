@@ -1,4 +1,15 @@
 {
+  "searches": [],
+  "sections": [
+    {
+      "title": "Phigros Skins",
+      "icon": "skin",
+      "itemType": "skin",
+      "items": []
+    }
+  ]
+}
+{
   "searches": [
     {
       "type": "advanced",
