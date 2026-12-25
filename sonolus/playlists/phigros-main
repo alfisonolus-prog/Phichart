@@ -1,0 +1,38 @@
+{
+  "item": {
+    "name": "phigros-main",
+    "version": 1,
+    "title": "Phigros Main Collection",
+    "subtitle": "Kumpulan Chart Pilihan",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "levels": [
+      {
+        "name": "nama-level-1",
+        "version": 1,
+        "rating": 15,
+        "title": "Judul Lagu",
+        "artists": "Nama Komposer",
+        "author": "Nama Charter",
+        "tags": [],
+        "engine": { "name": "phigros" },
+        "useSkin": { "useDefault": true },
+        "useBackground": { "useDefault": true },
+        "useEffect": { "useDefault": true },
+        "useParticle": { "useDefault": true },
+        "cover": {
+          "hash": "ISI_HASH_COVER",
+          "url": "/assets/cover.png"
+        }
+      }
+    ],
+    "thumbnail": {
+      "hash": "ISI_HASH_COVER_PLAYLIST",
+      "url": "/assets/playlist-thumb.png"
+    }
+  },
+  "description": "Koleksi chart utama di server Phichart.",
+  "hasCommunity": false,
+  "leaderboards": [],
+  "sections": []
+}
