@@ -3,8 +3,8 @@
   "sections": [
     {
       "title": "Phichart level",
-      "icon": "levels",
-      "itemType": "levels",
+      "icon": "level",
+      "itemType": "level",
       "items": []
     }
   ]
