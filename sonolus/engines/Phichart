@@ -1,0 +1,42 @@
+{
+  "item": {
+    "name": "Phichart",
+    "version": 13,
+    "title": "Phigros Engine",
+    "subtitle": "Phichart",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "skin": { "name": "phigros-skin" },
+    "background": { "name": "default-bg" },
+    "effect": { "name": "phigros-sfx" },
+    "particle": { "name": "phigros-particle" },
+    "thumbnail": {
+      "hash": "ISI_HASH_THUMBNAIL",
+      "url": "/assets/engine/thumbnail.png"
+    },
+    "data": {
+      "hash": "ISI_HASH_ENGINE_DATA",
+      "url": "/assets/engine/EngineData"
+    },
+    "tutorialData": {
+      "hash": "ISI_HASH_TUTORIAL_DATA",
+      "url": "/assets/engine/EngineTutorialData"
+    },
+    "previewData": {
+      "hash": "ISI_HASH_PREVIEW_DATA",
+      "url": "/assets/engine/EnginePreviewData"
+    },
+    "watchData": {
+      "hash": "ISI_HASH_WATCH_DATA",
+      "url": "/assets/engine/EngineWatchData"
+    },
+    "configuration": {
+      "hash": "ISI_HASH_CONFIG",
+      "url": "/assets/engine/EngineConfiguration"
+    }
+  },
+  "description": "Mesin Phigros untuk server Phichart.",
+  "hasCommunity": false,
+  "leaderboards": [],
+  "sections": []
+}
