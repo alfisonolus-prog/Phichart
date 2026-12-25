@@ -1,0 +1,51 @@
+{
+  "title": "Phichart",
+  "description": "Server Phigros Custom.",
+  "buttons": [
+    {
+      "type": "level",
+      "title": "Daftar Chart (Levels)",
+      "icon": "level"
+    },
+    {
+      "type": "playlist",
+      "title": "Koleksi & Acak (Playlists)",
+      "icon": "playlist"
+    },
+    {
+      "type": "engine",
+      "title": "Phigros Engine",
+      "icon": "engine"
+    },
+    {
+      "type": "skin",
+      "title": "Phigros Skin",
+      "icon": "skin"
+    },
+    {
+      "type": "background",
+      "title": "Backgrounds",
+      "icon": "background"
+    },
+    {
+      "type": "effect",
+      "title": "SFX Effects",
+      "icon": "effect"
+    },
+    {
+      "type": "particle",
+      "title": "Particles",
+      "icon": "particle"
+    },
+    {
+      "type": "configuration"
+    }
+  ],
+  "configuration": {
+    "options": []
+  },
+  "banner": {
+    "hash": "ISI_DENGAN_HASH_SHA1_BANNER_KAMU",
+    "url": "/repository/banner.png"
+  }
+}
