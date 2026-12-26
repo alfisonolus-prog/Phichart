@@ -4,7 +4,7 @@ Server *custom chart* bertema Phigros yang di-host secara statis menggunakan Git
 
 ## 🔗 Tautan Server
 * **Alamat Server (Salin ke Sonolus):** `https://github.io`
-* **Buka Langsung di Aplikasi:** `sonolus://alfisonolus-prog.github.io/Phichart`
+* **Buka Langsung di Aplikasi:** `https://alfisonolus-prog.github.io/Phichart`
 
 ## 📱 Cara Memasang di Sonolus
 1. Buka aplikasi **Sonolus** di perangkat Android atau iOS.
