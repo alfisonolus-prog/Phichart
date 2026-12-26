@@ -1,0 +1,102 @@
+{
+  "pageCount": 1,
+  "items": [
+    {
+      "name": "phigros",
+      "version": 13,
+      "title": "Phigros",
+      "subtitle": "Phichart Custom Engine",
+      "author": "alfisonolus-prog & NonSpicyBurrito",
+      "tags": [],
+      "skin": {
+        "name": "phigros",
+        "version": 4,
+        "title": "Phigros",
+        "subtitle": "Phigros Default Skin",
+        "author": "NonSpicyBurrito",
+        "tags": [],
+        "thumbnail": {
+          "url": "https://github.io"
+        },
+        "data": {
+          "url": "https://github.io"
+        },
+        "texture": {
+          "url": "https://github.io"
+        }
+      },
+      "background": {
+        "name": "phigros",
+        "version": 2,
+        "title": "Phigros",
+        "subtitle": "Phigros Default Background",
+        "author": "NonSpicyBurrito",
+        "tags": [],
+        "thumbnail": {
+          "url": "https://github.io"
+        },
+        "data": {
+          "url": "https://github.io"
+        },
+        "image": {
+          "url": "https://github.io"
+        },
+        "configuration": {
+          "url": "https://github.io"
+        }
+      },
+      "effect": {
+        "name": "phigros",
+        "version": 5,
+        "title": "Phigros",
+        "subtitle": "Phigros Default Effect",
+        "author": "NonSpicyBurrito",
+        "tags": [],
+        "thumbnail": {
+          "url": "https://github.io"
+        },
+        "data": {
+          "url": "https://github.io"
+        },
+        "audio": {
+          "url": "https://github.io"
+        }
+      },
+      "particle": {
+        "name": "phigros",
+        "version": 3,
+        "title": "Phigros",
+        "subtitle": "Phigros Default Particle",
+        "author": "NonSpicyBurrito",
+        "tags": [],
+        "thumbnail": {
+          "url": "https://github.io"
+        },
+        "data": {
+          "url": "https://github.io"
+        },
+        "texture": {
+          "url": "https://github.io"
+        }
+      },
+      "thumbnail": {
+        "url": "https://github.io"
+      },
+      "playData": {
+        "url": "https://github.io"
+      },
+      "watchData": {
+        "url": "https://github.io"
+      },
+      "previewData": {
+        "url": "https://github.io"
+      },
+      "tutorialData": {
+        "url": "https://github.io"
+      },
+      "configuration": {
+        "url": "https://github.io"
+      }
+    }
+  ]
+}
