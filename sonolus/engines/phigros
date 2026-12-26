@@ -1,0 +1,33 @@
+{
+  "item": {
+    "name": "phigros",
+    "version": 13,
+    "title": "Phigros",
+    "subtitle": "Phichart Engine",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "thumbnail": {
+      "url": "https://github.io"
+    },
+    "playData": {
+      "url": "https://github.io"
+    },
+    "watchData": {
+      "url": "https://github.io"
+    },
+    "previewData": {
+      "url": "https://github.io"
+    },
+    "tutorialData": {
+      "url": "https://github.io"
+    },
+    "configuration": {
+      "url": "https://github.io"
+    }
+  },
+  "description": "Phigros Engine",
+  "actions": [],
+  "hasCommunity": false,
+  "leaderboards": [],
+  "sections": []
+}
