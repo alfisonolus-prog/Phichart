@@ -1,0 +1,104 @@
+{
+  "item": {
+    "name": "phigros",
+    "version": 13,
+    "title": "Phigros",
+    "subtitle": "Phichart Engine",
+    "author": "alfisonolus-prog",
+    "tags": [],
+    "skin": {
+      "name": "phigros",
+      "version": 4,
+      "title": "Phigros Skin",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": {
+        "url": "/Phichart/assets/skin_thumbnail.png"
+      },
+      "data": {
+        "url": "/Phichart/assets/SkinData"
+      },
+      "texture": {
+        "url": "/Phichart/assets/SkinTexture"
+      }
+    },
+    "background": {
+      "name": "phigros",
+      "version": 2,
+      "title": "Phigros Background",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": {
+        "url": "/Phichart/assets/bg_thumbnail.png"
+      },
+      "data": {
+        "url": "/Phichart/assets/BackgroundData"
+      },
+      "image": {
+        "url": "/Phichart/assets/BackgroundImage"
+      },
+      "configuration": {
+        "url": "/Phichart/assets/BackgroundConfiguration"
+      }
+    },
+    "effect": {
+      "name": "phigros",
+      "version": 5,
+      "title": "Phigros Effect",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": {
+        "url": "/Phichart/assets/effect_thumbnail.png"
+      },
+      "data": {
+        "url": "/Phichart/assets/EffectData"
+      },
+      "audio": {
+        "url": "/Phichart/assets/EffectAudio"
+      }
+    },
+    "particle": {
+      "name": "phigros",
+      "version": 3,
+      "title": "Phigros Particle",
+      "subtitle": "Default",
+      "author": "alfisonolus-prog",
+      "tags": [],
+      "thumbnail": {
+        "url": "/Phichart/assets/particle_thumbnail.png"
+      },
+      "data": {
+        "url": "/Phichart/assets/ParticleData"
+      },
+      "texture": {
+        "url": "/Phichart/assets/ParticleTexture"
+      }
+    },
+    "thumbnail": {
+      "url": "/Phichart/assets/thumbnail.png"
+    },
+    "playData": {
+      "url": "/Phichart/assets/EnginePlayData"
+    },
+    "watchData": {
+      "url": "/Phichart/assets/EngineWatchData"
+    },
+    "previewData": {
+      "url": "/Phichart/assets/EnginePreviewData"
+    },
+    "tutorialData": {
+      "url": "/Phichart/assets/EngineTutorialData"
+    },
+    "configuration": {
+      "url": "/Phichart/assets/EngineConfiguration"
+    }
+  },
+  "description": "Phigros Engine for Phichart Server",
+  "actions": [],
+  "hasCommunity": false,
+  "leaderboards": [],
+  "sections": []
+}
