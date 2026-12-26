@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phichart server sonolus</title>
+  <meta name="description" content="Phichart server sonolus - Custom Phigros Chart & Asset Dashboard" />
+  <link rel="icon" type="image/jpeg" href="image_c0a48634.jpg" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: #1e293b;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header img {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #2563eb;
+    }
+
+    .header-info h1 {
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .header-info p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Tombol Muat Ulang */
+    .btn-reload {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Efek Menyala Biru 2 Detik */
+    .glow-blue {
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #60a5fa !important;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.85) !important;
+    }
+
+    /* Navigation Tabs */
+    .tab-menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background-color: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tab-btn:hover {
+      background-color: #273549;
+      color: #e2e8f0;
+    }
+
+    /* Warna Biru Saat Tab Dipilih */
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+      background-color: #1e293b;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #60a5fa;
+    }
+
+    /* Table Styling */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 22px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      transition: all 0.25s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #334155;
+    }
+
+    th {
+      background-color: #0f172a;
+      color: #94a3b8;
+    }
+
+    tr:hover td {
+      background-color: #263349;
+    }
+
+    .badge-public {
+      background-color: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-private {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Form Styling */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 0.88rem;
+    }
+
+    input[type="file"] {
+      padding: 8px;
+      background-color: #0f172a;
+      cursor: pointer;
+    }
+
+    .btn-action {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    .btn-action:hover {
+      background-color: #1d4ed8;
+    }
+
+    .output-box {
+      margin-top: 14px;
+      background-color: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-family: monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <img src="image_c0a48634.jpg" alt="Phichart Logo" onerror="this.src='https://placeholder.com'" />
+        <div class="header-info">
+          <h1>Phichart server sonolus</h1>
+          <p>Author aktif: <strong id="display-author">alfisonolus-prog</strong></p>
+        </div>
+      </div>
+      <!-- Tombol Muat Ulang (Menyala Biru 2 Detik) -->
+      <button type="button" id="btn-reload" class="btn-reload" onclick="muatUlang()">↻ Muat Ulang</button>
+    </div>
+
+    <!-- Menu Tombol Tab -->
+    <div class="tab-menu">
+      <button type="button" class="tab-btn active" onclick="pindahTab(this, 'panel-levels')">Levels</button>
+      <button type="button" class="tab-btn" onclick="pindahTab(this, 'panel-items')">Items / Assets</button>
+      <button type="button" class="tab-btn" onclick="pindahTab(this, 'panel-akun')">Akun</button>
+    </div>
+
+    <!-- PANEL 1: LEVELS -->
+    <div id="panel-levels" class="tab-content active">
+      <h2>Daftar Levels</h2>
+      <div id="wrap-tabel-levels" class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Judul Chart</th>
+              <th>Rating</th>
+              <th>Status</th>
+              <th>Author</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-levels">
+            <tr>
+              <td>Igallta (AT)</td>
+              <td>16</td>
+              <td><span class="badge-public">Publik</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+            <tr>
+              <td>Rrhar'il (AT)</td>
+              <td>16</td>
+              <td><span class="badge-public">Publik</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+            <tr>
+              <td>Spasmodic (IN)</td>
+              <td>15</td>
+              <td><span class="badge-public">Publik</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+            <tr>
+              <td>Chronostasis (IN)</td>
+              <td>15</td>
+              <td><span class="badge-private">Pribadi</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Buat Level Baru</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Judul Lagu / Chart</label>
+          <input type="text" id="lvl-title" placeholder="Contoh: Exoplanetary Mirage" />
+        </div>
+        <div class="form-group">
+          <label>Tingkat Kesulitan (Rating)</label>
+          <input type="number" id="lvl-rating" value="15" min="1" max="20" />
+        </div>
+        <div class="form-group">
+          <label>Visibilitas Level</label>
+          <select id="lvl-visibility">
+            <option value="Publik">Publik (Tampil di server)</option>
+            <option value="Pribadi">Pribadi (Hanya saya)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="lvl-author" value="alfisonolus-prog" />
+        </div>
+      </div>
+
+      <!-- Input File Level -->
+      <div class="form-grid">
+        <div class="form-group">
+          <label>File Foto / Cover (.png, .jpg)</label>
+          <input type="file" id="lvl-cover" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label>File Data Chart (.json, .gz)</label>
+          <input type="file" id="lvl-data" accept=".json,.gz,application/json" />
+        </div>
+        <div class="form-group">
+          <label>Pratinjau / Preview Musik Potongan (.mp3, .ogg)</label>
+          <input type="file" id="lvl-preview" accept="audio/*" />
+        </div>
+        <div class="form-group">
+          <label>BGM Musik Penuh (.mp3, .ogg)</label>
+          <input type="file" id="lvl-bgm" accept="audio/*" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-action" onclick="buatJsonLevel()">Buat & Tambahkan Level</button>
+      <div id="output-level" class="output-box" style="display:none;"></div>
+    </div>
+
+    <!-- PANEL 2: ITEMS / ASSETS -->
+    <div id="panel-items" class="tab-content">
+      <h2>Daftar Items / Assets</h2>
+      <div id="wrap-tabel-items" class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipe</th>
+              <th>Nama Item</th>
+              <th>Status</th>
+              <th>Author</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-items">
+            <tr>
+              <td>Engine</td>
+              <td>sonolus-phigros-engine</td>
+              <td><span class="badge-public">Publik</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+            <tr>
+              <td>Skin</td>
+              <td>Phigros V3 Official Skin</td>
+              <td><span class="badge-public">Publik</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+            <tr>
+              <td>Background</td>
+              <td>Phigros Dark Space BG</td>
+              <td><span class="badge-public">Publik</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+            <tr>
+              <td>Effect</td>
+              <td>Phigros Tap & Flick SFX</td>
+              <td><span class="badge-public">Publik</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+            <tr>
+              <td>Particle</td>
+              <td>Phigros Golden Hit FX</td>
+              <td><span class="badge-private">Pribadi</span></td>
+              <td>alfisonolus-prog</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Buat Item / Asset Baru</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tipe Asset</label>
+          <select id="item-type">
+            <option value="skins">Skin</option>
+            <option value="backgrounds">Background</option>
+            <option value="effects">Effect</option>
+            <option value="particles">Particle</option>
+            <option value="engines">Engine</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nama Item</label>
+          <input type="text" id="item-name" placeholder="Contoh: phigros-v3-skin" />
+        </div>
+        <div class="form-group">
+          <label>Visibilitas Item</label>
+          <select id="item-visibility">
+            <option value="Publik">Publik (Tampil di server)</option>
+            <option value="Pribadi">Pribadi (Hanya saya)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="item-author" value="alfisonolus-prog" />
+        </div>
+      </div>
+
+      <!-- Input File Item -->
+      <div class="form-grid">
+        <div class="form-group">
+          <label>File Foto / Thumbnail (.png, .jpg)</label>
+          <input type="file" id="item-thumb" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label>File Data / Texture Asset (.json, .png, .gz)</label>
+          <input type="file" id="item-data" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-action" onclick="buatJsonItem()">Buat & Tambahkan Item</button>
+      <div id="output-item" class="output-box" style="display:none;"></div>
+    </div>
+
+    <!-- PANEL 3: AKUN -->
+    <div id="panel-akun" class="tab-content">
+      <h2>Pengaturan Akun & Author</h2>
+      <div class="form-group">
+        <label>Username GitHub / Author</label>
+        <input type="text" id="input-username" value="alfisonolus-prog" />
+      </div>
+      <button type="button" class="btn-action" onclick="simpanAkun()">Simpan & Sinkronkan Author</button>
+    </div>
+  </div>
+
+  <script>
+    // Memindahkan warna biru antar tab saat diklik
+    function pindahTab(tombolAktif, idPanel) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      tombolAktif.classList.add('active');
+
+      document.querySelectorAll('.tab-content').forEach(panel => panel.classList.remove('active'));
+      const panelTujuan = document.getElementById(idPanel);
+      if (panelTujuan) {
+        panelTujuan.classList.add('active');
+      }
+    }
+
+    // Muat Ulang dengan efek menyala biru selama 2 detik (2000 ms)
+    function muatUlang() {
+      const btnReload = document.getElementById('btn-reload');
+      const wrapLevels = document.getElementById('wrap-tabel-levels');
+      const wrapItems = document.getElementById('wrap-tabel-items');
+
+      btnReload.classList.add('glow-blue');
+      btnReload.textContent = '↻ Memuat...';
+      if (wrapLevels) wrapLevels.classList.add('glow-blue');
+      if (wrapItems) wrapItems.classList.add('glow-blue');
+
+      setTimeout(function() {
+        btnReload.classList.remove('glow-blue');
+        btnReload.textContent = '↻ Muat Ulang';
+        if (wrapLevels) wrapLevels.classList.remove('glow-blue');
+        if (wrapItems) wrapItems.classList.remove('glow-blue');
+      }, 2000);
+    }
+
+    // Sinkronisasi nama Author ke semua form
+    function simpanAkun() {
+      const user = document.getElementById('input-username').value.trim() || 'alfisonolus-prog';
+      document.getElementById('display-author').textContent = user;
+      document.getElementById('lvl-author').value = user;
+      document.getElementById('item-author').value = user;
+      alert('Author berhasil disinkronkan ke: ' + user);
+    }
+
+    // Helper ambil nama file
+    function namaFile(idInput, defaultName) {
+      const input = document.getElementById(idInput);
+      return (input && input.files && input.files.length > 0) ? input.files[0].name : defaultName;
+    }
+
+    // Buat & Tambahkan Level Baru
+    function buatJsonLevel() {
+      const title = document.getElementById('lvl-title').value.trim() || 'Untitled Chart';
+      const rating = parseInt(document.getElementById('lvl-rating').value) || 1;
+      const visibility = document.getElementById('lvl-visibility').value;
+      const author = document.getElementById('lvl-author').value.trim() || 'alfisonolus-prog';
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+      const coverFile = namaFile('lvl-cover', 'cover.png');
+      const dataFile = namaFile('lvl-data', 'data.json.gz');
+      const previewFile = namaFile('lvl-preview', 'preview.mp3');
+      const bgmFile = namaFile('lvl-bgm', 'bgm.mp3');
+
+      // Tambah baris ke tabel daftar levels
+      const tbody = document.getElementById('tabel-levels');
+      const badgeClass = visibility === 'Publik' ? 'badge-public' : 'badge-private';
+      const row = `<tr>
+        <td>${title}</td>
+        <td>${rating}</td>
+        <td><span class="${badgeClass}">${visibility}</span></td>
+        <td>${author}</td>
+      </tr>`;
+      tbody.insertAdjacentHTML('afterbegin', row);
+
+      // Tampilkan JSON output
+      const data = {
+        name: slug,
+        version: 1,
+        rating: rating,
+        title: title,
+        author: author,
+        visibility: visibility.toLowerCase(),
+        engine: "phigros",
+        cover: { url: coverFile },
+        bgm: { url: bgmFile },
+        preview: { url: previewFile },
+        data: { url: dataFile }
+      };
+
+      const box = document.getElementById('output-level');
+      box.style.display = 'block';
+      box.textContent = JSON.stringify(data, null, 2);
+    }
+
+    // Buat & Tambahkan Item Baru
+    function buatJsonItem() {
+      const type = document.getElementById('item-type').value;
+      const name = document.getElementById('item-name').value.trim() || 'custom-item';
+      const visibility = document.getElementById('item-visibility').value;
+      const author = document.getElementById('item-author').value.trim() || 'alfisonolus-prog';
+
+      const thumbFile = namaFile('item-thumb', 'thumbnail.png');
+      const dataFile = namaFile('item-data', 'data.json.gz');
+
+      // Tambah baris ke tabel daftar items
+      const tbody = document.getElementById('tabel-items');
+      const badgeClass = visibility === 'Publik' ? 'badge-public' : 'badge-private';
+      const row = `<tr>
+        <td>${type.charAt(0).toUpperCase() + type.slice(1)}</td>
+        <td>${name}</td>
+        <td><span class="${badgeClass}">${visibility}</span></td>
+        <td>${author}</td>
+      </tr>`;
+      tbody.insertAdjacentHTML('afterbegin', row);
+
+      // Tampilkan JSON output
+      const data = {
+        type: type,
+        name: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        version: 1,
+        title: name,
+        author: author,
+        visibility: visibility.toLowerCase(),
+        thumbnail: { url: thumbFile },
+        data: { url: dataFile }
+      };
+
+      const box = document.getElementById('output-item');
+      box.style.display = 'block';
+      box.textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
