@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phichart - Sonolus Server & Dashboard</title>
+    <!-- Favicon Tab Browser -->
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --accent-secondary: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; padding-bottom: 50px; }
+        
+        /* Header & Logo */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 20px;
+            text-align: center;
+        }
+        .header-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .server-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+            background-color: var(--bg-dark);
+        }
+        header h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; }
+        header p { color: var(--text-muted); font-size: 0.9rem; }
+        
+        .server-actions {
+            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px;
+        }
+        .btn {
+            background: var(--accent); color: #0f172a; border: none; padding: 10px 18px;
+            border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none;
+            font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn:hover { background: var(--accent-hover); color: #fff; }
+        .btn-purple { background: var(--accent-secondary); color: #fff; }
+        .btn-purple:hover { background: #9333ea; }
+        .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+        .btn-outline:hover { background: var(--accent); color: #0f172a; }
+
+        /* Tab Menu Dasbor */
+        .container { max-width: 980px; margin: 20px auto; padding: 0 16px; }
+        .tabs {
+            display: flex; gap: 8px; border-bottom: 1px solid var(--border);
+            margin-bottom: 20px; overflow-x: auto; padding-bottom: 10px;
+        }
+        .tab-btn {
+            background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+            padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; white-space: nowrap;
+            font-size: 0.88rem;
+        }
+        .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+        .tab-btn.item-tab.active { background: var(--accent-secondary); color: #fff; border-color: var(--accent-secondary); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Card & Form */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px; margin-bottom: 20px;
+        }
+        .card h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .card.item-card-box h2 { color: #c084fc; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+        label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+        input, select, textarea {
+            background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);
+            padding: 10px; border-radius: 8px; font-size: 0.9rem; width: 100%;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+        /* Output JSON Box */
+        .json-output {
+            background: #020617; border: 1px solid var(--border); border-radius: 8px;
+            padding: 12px; font-family: monospace; font-size: 0.85rem; color: #a5f3fc;
+            white-space: pre-wrap; max-height: 300px; overflow-y: auto; margin-top: 12px;
+        }
+
+        /* Grid Daftar */
+        .list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+        .entry-card {
+            background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;
+            padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .badge-level {
+            display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent);
+            font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; font-weight: 600; margin-bottom: 6px;
+        }
+        .badge-item {
+            display: inline-block; background: rgba(168, 85, 247, 0.2); color: #d8b4fe;
+            font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; font-weight: 600; margin-bottom: 6px;
+        }
+        .entry-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+        .entry-meta { font-size: 0.8rem; color: var(--text-muted); }
+
+        .status-pill {
+            display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;
+            background: rgba(34, 197, 94, 0.2); color: var(--success); font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-brand">
+        <!-- Logo Server Phichart -->
+        <img src="./icon.png" alt="Logo Phichart" class="server-logo" onerror="this.style.display='none'">
+        <div>
+            <h1>PHICHART SERVER</h1>
+            <p>Custom Phigros Chart Server untuk Sonolus</p>
+        </div>
+    </div>
+    <div class="server-actions">
+        <a href="sonolus://alfisonolus-prog.github.io/Phichart" class="btn">▶ Buka di Sonolus</a>
+        <button class="btn btn-outline" onclick="copyServerUrl()">📋 Salin URL Server</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Navigasi Tab Terpisah -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tab-level-list', this)">📂 Daftar Level</button>
+        <button class="tab-btn item-tab" onclick="openTab('tab-item-list', this)">🧩 Daftar Item</button>
+        <button class="tab-btn" onclick="openTab('tab-create-level', this)">🎵 Buat Level</button>
+        <button class="tab-btn item-tab" onclick="openTab('tab-create-item', this)">🛠️ Buat Item</button>
+        <button class="tab-btn" onclick="openTab('tab-account', this)">👤 Akun & Masuk</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: DAFTAR LEVEL (KHUSUS CHART)         -->
+    <!-- ========================================== -->
+    <div id="tab-level-list" class="tab-content active">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+                <h2 style="border: none; margin: 0; padding: 0;">Daftar Level (Chart Phigros)</h2>
+                <button class="btn btn-outline" onclick="loadLevels()">🔄 Muat Ulang Level</button>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                Menampilkan semua chart dari endpoint <code>sonolus/levels/list</code>.
+            </p>
+            <div id="levelsContainer" class="list-grid">
+                <p style="color: var(--text-muted);">Memuat daftar level...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: DAFTAR ITEM (ENGINE, SKIN, DLL.)    -->
+    <!-- ========================================== -->
+    <div id="tab-item-list" class="tab-content">
+        <div class="card item-card-box">
+            <h2>Daftar Item Pendukung Server</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                Pilih kategori item aset untuk melihat daftar dari folder <code>sonolus/[kategori]/list</code>.
+            </p>
+            <div style="margin-bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <select id="itemListCategory" onchange="loadItems()" style="max-width: 220px;">
+                    <option value="engines">Engines (Mesin)</option>
+                    <option value="skins">Skins</option>
+                    <option value="backgrounds">Backgrounds</option>
+                    <option value="effects">Effects (SFX)</option>
+                    <option value="particles">Particles</option>
+                </select>
+                <button class="btn btn-purple" onclick="loadItems()">🔄 Muat Ulang Item</button>
+            </div>
+            <div id="itemsContainer" class="list-grid">
+                <p style="color: var(--text-muted);">Memuat daftar item...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: FORMULIR BUAT LEVEL                 -->
+    <!-- ========================================== -->
+    <div id="tab-create-level" class="tab-content">
+        <div class="card">
+            <h2>Formulir Buat Level (Chart)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+                Buat file detail level JSON siap pakai untuk disimpan ke folder <code>sonolus/levels/[ID-Level]</code>.
+            </p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>ID Unik Level (tanpa spasi, huruf kecil)</label>
+                    <input type="text" id="lvlName" placeholder="contoh: phichart-igallta-at">
+                </div>
+                <div class="form-group">
+                    <label>Judul Lagu / Level (Title)</label>
+                    <input type="text" id="lvlTitle" placeholder="contoh: Igallta [AT]">
+                </div>
+                <div class="form-group">
+                    <label>Artis Lagu (Artists)</label>
+                    <input type="text" id="lvlArtists" placeholder="contoh: Se-U-Ra">
+                </div>
+                <div class="form-group">
+                    <label>Pembuat Chart (Author)</label>
+                    <input type="text" id="lvlAuthor" class="auto-author" placeholder="contoh: alfisonolus">
+                </div>
+                <div class="form-group">
+                    <label>Rating / Tingkat Kesulitan</label>
+                    <input type="number" id="lvlRating" value="16" min="1" max="30">
+                </div>
+                <div class="form-group">
+                    <label>Engine yang Digunakan</label>
+                    <input type="text" id="lvlEngine" value="phigros">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Path File Cover (.png / .jpg)</label>
+                    <input type="text" id="lvlCover" placeholder="/assets/covers/igallta.png">
+                </div>
+                <div class="form-group">
+                    <label>Path File Musik BGM (.mp3 / .ogg)</label>
+                    <input type="text" id="lvlBgm" placeholder="/assets/bgm/igallta.mp3">
+                </div>
+                <div class="form-group">
+                    <label>Path File Data Chart (.gz)</label>
+                    <input type="text" id="lvlData" placeholder="/assets/levels/igallta.gz">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Deskripsi Level (Opsional)</label>
+                <textarea id="lvlDesc" rows="2" placeholder="Informasi chart, BPM, atau catatan charter..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn" onclick="generateLevelJson()">⚙️ Buat JSON Level</button>
+                <button class="btn btn-outline" onclick="copyText('levelJsonResult')">📋 Salin JSON</button>
+                <button class="btn btn-outline" onclick="downloadJson('levelJsonResult', 'lvlName', 'level-baru')">⬇️ Unduh File Level</button>
+            </div>
+
+            <div id="levelJsonResult" class="json-output">// Hasil JSON Level akan muncul di sini...</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: FORMULIR BUAT ITEM                  -->
+    <!-- ========================================== -->
+    <div id="tab-create-item" class="tab-content">
+        <div class="card item-card-box">
+            <h2>Formulir Buat Item (Engine, Skin, Background, Effect, Particle)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+                Buat file detail item JSON siap pakai untuk disimpan ke folder <code>sonolus/[kategori]/[ID-Item]</code>.
+            </p>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Kategori Item</label>
+                    <select id="itmCategory">
+                        <option value="engines">Engine (Mesin)</option>
+                        <option value="skins">Skin</option>
+                        <option value="backgrounds">Background</option>
+                        <option value="effects">Effect (SFX)</option>
+                        <option value="particles">Particle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ID Unik Item (tanpa spasi, huruf kecil)</label>
+                    <input type="text" id="itmName" placeholder="contoh: phigros-skin-v1">
+                </div>
+                <div class="form-group">
+                    <label>Nama / Judul Item (Title)</label>
+                    <input type="text" id="itmTitle" placeholder="contoh: Phigros Default Skin">
+                </div>
+                <div class="form-group">
+                    <label>Pembuat Item (Author)</label>
+                    <input type="text" id="itmAuthor" class="auto-author" placeholder="contoh: alfisonolus">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Path File Thumbnail / Cover (.png)</label>
+                    <input type="text" id="itmThumbnail" placeholder="/assets/skins/thumbnail.png">
+                </div>
+                <div class="form-group">
+                    <label>Path File Data Utama (.gz / .bin)</label>
+                    <input type="text" id="itmData" placeholder="/assets/skins/data.gz">
+                </div>
+                <div class="form-group">
+                    <label>Path File Tekstur / Tambahan (Opsional)</label>
+                    <input type="text" id="itmTexture" placeholder="/assets/skins/texture.png">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Deskripsi Item (Opsional)</label>
+                <textarea id="itmDesc" rows="2" placeholder="Keterangan versi atau kegunaan item..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-purple" onclick="generateItemJson()">⚙️ Buat JSON Item</button>
+                <button class="btn btn-outline" onclick="copyText('itemJsonResult')">📋 Salin JSON</button>
+                <button class="btn btn-outline" onclick="downloadJson('itemJsonResult', 'itmName', 'item-baru')">⬇️ Unduh File Item</button>
+            </div>
+
+            <div id="itemJsonResult" class="json-output">// Hasil JSON Item akan muncul di sini...</div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: AKUN & PEMASUKAN AKUN (LOGIN)       -->
+    <!-- ========================================== -->
+    <div id="tab-account" class="tab-content">
+        <div class="card">
+            <h2>Pemasukan Akun Charter / Admin</h2>
+            <div id="loggedOutView">
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                    Masuk untuk otomatis mengisi kolom <b>Author</b> di formulir Level dan Item.
+                </p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Username Charter / GitHub</label>
+                        <input type="text" id="loginUsername" placeholder="contoh: alfisonolus-prog">
+                    </div>
+                    <div class="form-group">
+                        <label>Sonolus Handle / ID (Opsional)</label>
+                        <input type="text" id="loginHandle" placeholder="contoh: 12345">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Personal Access Token GitHub (Opsional)</label>
+                    <input type="password" id="loginToken" placeholder="ghp_xxxxxxxxxxxx">
+                </div>
+                <button class="btn" onclick="loginAccount()">🔐 Masuk ke Dasbor</button>
+            </div>
+
+            <div id="loggedInView" style="display: none;">
+                <p style="margin-bottom: 10px;">Status: <span class="status-pill">● Aktif Masuk</span></p>
+                <p><strong>Username:</strong> <span id="displayUser">-</span></p>
+                <p style="margin-bottom: 16px;"><strong>Sonolus Handle:</strong> <span id="displayHandle">-</span></p>
+                <div style="display: flex; gap: 10px;">
+                    <a href="https://github.com" target="_blank" class="btn">🌐 Buka Repo GitHub</a>
+                    <button class="btn btn-outline" onclick="logoutAccount()">🚪 Keluar Akun</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SERVER_URL = "https://github.io";
+
+    function copyServerUrl() {
+        navigator.clipboard.writeText(SERVER_URL);
+        alert("Tautan server disalin:\n" + SERVER_URL);
+    }
+
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // ==========================================
+    // GENERATOR JSON KHUSUS LEVEL
+    // ==========================================
+    function generateLevelJson() {
+        const name = document.getElementById('lvlName').value.trim() || "phichart-level-1";
+        const title = document.getElementById('lvlTitle').value.trim() || "Untitled Chart";
+        const artists = document.getElementById('lvlArtists').value.trim() || "Unknown Artist";
+        const author = document.getElementById('lvlAuthor').value.trim() || "alfisonolus";
+        const rating = parseInt(document.getElementById('lvlRating').value) || 15;
+        const engine = document.getElementById('lvlEngine').value.trim() || "phigros";
+        const cover = document.getElementById('lvlCover').value.trim() || "/assets/covers/cover.png";
+        const bgm = document.getElementById('lvlBgm').value.trim() || "/assets/bgm/song.mp3";
+        const data = document.getElementById('lvlData')
