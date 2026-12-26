@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phichart server sonolus</title>
+<meta name="application-name" content="Phichart server sonolus">
+<meta name="apple-mobile-web-app-title" content="Phichart server sonolus">
+<meta property="og:title" content="Phichart server sonolus">
+<meta property="og:description" content="Custom Phigros Chart Server untuk Sonolus">
+<meta property="og:image" content="https://github.io">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/jpeg" href="./image_c0a48634.jpg">
+<link rel="apple-touch-icon" href="./image_c0a48634.jpg">
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --input: #0b1120;
+    --blue: #38bdf8;
+    --blue-dark: #0284c7;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+  header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 16px;
+    text-align: center;
+  }
+  .logo {
+    width: 78px; height: 78px; border-radius: 18px; object-fit: cover;
+    border: 2px solid var(--blue); box-shadow: 0 0 16px rgba(56,189,248,0.4);
+    margin-bottom: 10px;
+  }
+  header h1 { color: var(--blue); font-size: 1.65rem; letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .top-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .btn {
+    background: var(--blue); color: #0f172a; border: none; padding: 10px 16px;
+    border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .btn-outline { background: transparent; border: 1.5px solid var(--blue); color: var(--blue); }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-reloading {
+    background: #0ea5e9 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+    transform: scale(0.98);
+  }
+
+  .wrap { max-width: 900px; margin: 16px auto; padding: 0 14px; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .menu-btn {
+    background: var(--card); color: var(--muted); border: 1.5px solid var(--border);
+    padding: 12px 10px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+    cursor: pointer; text-align: center; transition: 0.2s;
+  }
+  .menu-btn.full-width { grid-column: span 2; }
+  .menu-btn.active-blue {
+    background: var(--blue) !important;
+    color: #0f172a !important;
+    border-color: var(--blue) !important;
+    box-shadow: 0 0 12px rgba(56,189,248,0.4);
+  }
+  .menu-btn.active-purple {
+    background: var(--purple) !important;
+    color: #ffffff !important;
+    border-color: var(--purple) !important;
+    box-shadow: 0 0 12px rgba(168,85,247,0.4);
+  }
+
+  .panel { display: none; }
+  .panel.show { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 1.15rem; color: var(--blue); margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .card.purple-head h2 { color: #d8b4fe; }
+
+  .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  input, select, textarea {
+    background: var(--input); border: 1px solid var(--border); color: var(--text);
+    padding: 10px; border-radius: 8px; font-size: 0.9rem; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+
+  .code-box {
+    background: #020617; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; font-family: monospace; font-size: 0.8rem; color: #7dd3fc;
+    white-space: pre-wrap; max-height: 260px; overflow-y: auto; margin-top: 12px;
+  }
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .item-box {
+    background: var(--input); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  }
+  .tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 4px; margin-bottom: 6px; background: rgba(56,189,248,0.18); color: var(--blue);
+  }
+  .tag-p { background: rgba(168,85,247,0.22); color: #e9d5ff; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="./image_c0a48634.jpg" alt="Phichart" class="logo" onerror="this.style.display='none'">
+  <h1>PHICHART SERVER</h1>
+  <p>Custom Phigros Chart Server untuk Sonolus</p>
+  <div class="top-btns">
+    <a href="sonolus://alfisonolus-prog.github.io/Phichart" class="btn">▶ Buka di Sonolus</a>
+    <button type="button" class="btn btn-outline" onclick="salinUrl()">📋 Salin URL Server</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="menu-grid">
+    <button type="button" class="menu-btn active-blue" id="btn-panel-level-list" onclick="pindahMenu('panel-level-list', 'blue')">📂 Daftar Level</button>
+    <button type="button" class="menu-btn" id="btn-panel-item-list" onclick="pindahMenu('panel-item-list', 'purple')">🧩 Daftar Item</button>
+    <button type="button" class="menu-btn" id="btn-panel-buat-level" onclick="pindahMenu('panel-buat-level', 'blue')">🎵 Buat Level</button>
+    <button type="button" class="menu-btn" id="btn-panel-buat-item" onclick="pindahMenu('panel-buat-item', 'purple')">🛠️ Buat Item</button>
+    <button type="button" class="menu-btn full-width" id="btn-panel-akun" onclick="pindahMenu('panel-akun', 'blue')">👤 Akun (<span id="labelUser">alfisonolus-prog</span>)</button>
+  </div>
+
+  <!-- 1. PANEL DAFTAR LEVEL -->
+  <div id="panel-level-list" class="panel show">
+    <div class="card">
+      <h2>Daftar Level (Chart Phigros)</h2>
+      <div style="margin-bottom: 12px;">
+        <button type="button" class="btn btn-outline" id="btnReloadLevel" onclick="muatUlangLevel(this)">🔄 Muat Ulang</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+        Menampilkan semua chart dari endpoint <code>sonolus/levels/list</code>.
+      </p>
+      <div id="wadahLevel" class="items-grid">
+        <p style="color: var(--muted);">Memuat daftar level...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PANEL DAFTAR ITEM -->
+  <div id="panel-item-list" class="panel">
+    <div class="card purple-head">
+      <h2>Daftar Item Pendukung Server</h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+        <select id="pilihKategoriList" onchange="muatUlangItem(document.getElementById('btnReloadItem'))" style="max-width: 200px;">
+          <option value="engines">Engines (Mesin)</option>
+          <option value="skins">Skins</option>
+          <option value="backgrounds">Backgrounds</option>
+          <option value="effects">Effects (SFX)</option>
+          <option value="particles">Particles</option>
+        </select>
+        <button type="button" class="btn btn-outline" id="btnReloadItem" onclick="muatUlangItem(this)">🔄 Muat Ulang Item</button>
+      </div>
+      <div id="wadahItem" class="items-grid">
+        <p style="color: var(--muted);">Memuat daftar item...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PANEL FORMULIR BUAT LEVEL -->
+  <div id="panel-buat-level" class="panel">
+    <div class="card">
+      <h2>Formulir Buat Level (Chart)</h2>
+      <div class="grid-form">
+        <div class="field">
+          <label>ID Unik Level (huruf kecil, tanpa spasi)</label>
+          <input type="text" id="lvlName" placeholder="contoh: phichart-igallta-at">
+        </div>
+        <div class="field">
+          <label>Judul Lagu / Level</label>
+          <input type="text" id="lvlTitle" placeholder="contoh: Igallta [AT]">
+        </div>
+        <div class="field">
+          <label>Artis Lagu</label>
+          <input type="text" id="lvlArtists" placeholder="contoh: Se-U-Ra">
+        </div>
+        <div class="field">
+          <label>Pembuat Chart (Author)</label>
+          <input type="text" id="lvlAuthor" class="input-author" value="alfisonolus-prog">
+        </div>
+        <div class="field">
+          <label>Rating / Tingkat Kesulitan</label>
+          <input type="number" id="lvlRating" value="16" min="1" max="30">
+        </div>
+        <div class="field">
+          <label>Nama Engine</label>
+          <input type="text" id="lvlEngine" value="phigros">
+        </div>
+        <div class="field">
+          <label>Path Cover (.png / .jpg)</label>
+          <input type="text" id="lvlCover" placeholder="/assets/covers/cover.png">
+        </div>
+        <div class="field">
+          <label>Path Musik BGM (.mp3 / .ogg)</label>
+          <input type="text" id="lvlBgm" placeholder="/assets/bgm/song.mp3">
+        </div>
+        <div class="field">
+          <label>Path Data Chart (.gz)</label>
+          <input type="text" id="lvlData" placeholder="/assets/levels/chart.gz">
+        </div>
+      </div>
+      <div class="field">
+        <label>Deskripsi Level</label>
+        <textarea id="lvlDesc" rows="2" placeholder="Catatan chart..."></textarea>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn" onclick="buatJsonLevel()">⚙️ Buat JSON Level</button>
+        <button type="button" class="btn btn-outline" onclick="salinTeks('hasilJsonLevel')">📋 Salin</button>
+        <button type="button" class="btn btn-outline" onclick="unduhJson('hasilJsonLevel', 'lvlName', 'level')">⬇️ Unduh</button>
+      </div>
+      <div id="hasilJsonLevel" class="code-box">// Hasil JSON Level muncul di sini...</div>
+    </div>
+  </div>
+
+  <!-- 4. PANEL FORMULIR BUAT ITEM -->
+  <div id="panel-buat-item" class="panel">
+    <div class="card purple-head">
+      <h2>Formulir Buat Item (Engine, Skin, Background, dll.)</h2>
+      <div class="grid-form">
+        <div class="field">
+          <label>Kategori Item</label>
+          <select id="itmKategori">
+            <option value="engines">Engine (Mesin)</option>
+            <option value="skins">Skin</option>
+            <option value="backgrounds">Background</option>
+            <option value="effects">Effect (SFX)</option>
+            <option value="particles">Particle</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ID Unik Item (huruf kecil, tanpa spasi)</label>
+          <input type="text" id="itmName" placeholder="contoh: phigros-skin-v1">
+        </div>
+        <div class="field">
+          <label>Nama / Judul Item</label>
+          <input type="text" id="itmTitle" placeholder="contoh: Phigros Default Skin">
+        </div>
+        <div class="field">
+          <label>Pembuat Item (Author)</label>
+          <input type="text" id="itmAuthor" class="input-author" value="alfisonolus-prog">
+        </div>
+        <div class="field">
+          <label>Path Thumbnail (.png)</label>
+          <input type="text" id="itmThumb" placeholder="/assets/skins/thumb.png">
+        </div>
+        <div class="field">
+          <label>Path Data Utama (.gz / .bin)</label>
+          <input type="text" id="itmData" placeholder="/assets/skins/data.gz">
+        </div>
+        <div class="field">
+          <label>Path Tekstur Tambahan (Opsional)</label>
+          <input type="text" id="itmTexture" placeholder="/assets/skins/texture.png">
+        </div>
+      </div>
+      <div class="field">
+        <label>Deskripsi Item</label>
+        <textarea id="itmDesc" rows="2" placeholder="Keterangan item..."></textarea>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-purple" onclick="buatJsonItem()">⚙️ Buat JSON Item</button>
+        <button type="button" class="btn btn-outline" onclick="salinTeks('hasilJsonItem')">📋 Salin</button>
+        <button type="button" class="btn btn-outline" onclick="unduhJson('hasilJsonItem', 'itmName', 'item')">⬇️ Unduh</button>
+      </div>
+      <div id="hasilJsonItem" class="code-box">// Hasil JSON Item muncul di sini...</div>
+    </div>
+  </div>
+
+  <!-- 5. PANEL AKUN (OTOMATIS MASUK) -->
+  <div id="panel-akun" class="panel">
+    <div class="card">
+      <h2>Akun Pemilik Server (Otomatis Masuk)</h2>
+      <p style="color: #4ade80; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px;">● Status: Otomatis Masuk</p>
+      <div class="grid-form">
+        <div class="field">
+          <label>Username Charter / GitHub</label>
+          <input type="text" id="inputUser" value="alfisonolus-prog" oninput="ubahAkun()">
+        </div>
+        <div class="field">
+          <label>Sonolus Handle (Opsional)</label>
+          <input type="text" id="inputHandle" placeholder="contoh: 12345" oninput="ubahAkun()">
+        </div>
+      </div>
+      <a href="https://github.com" target="_blank" class="btn" style="margin-top: 8px;">🌐 Buka Repo GitHub</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  var URL_SERVER = "https://github.io";
+
+  function pindahMenu(idPanel, warna) {
+    var semuaPanel = document.querySelectorAll('.panel');
+    for (var i = 0; i < semuaPanel.length; i++) {
+      semuaPanel[i].classList.remove('show');
+    }
+    var semuaBtn = document.querySelectorAll('.menu-btn');
+    for (var j = 0; j < semuaBtn.length; j++) {
+      semuaBtn[j].classList.remove('active-blue', 'active-purple');
+    }
+    document.getElementById(idPanel).classList.add('show');
+    var btnAktif = document.getElementById('btn-' + idPanel);
+    if (btnAktif) {
+      btnAktif.classList.add(warna === 'purple' ? 'active-purple' : 'active-blue');
+    }
+  }
+
+  function salinUrl() {
+    if (navigator.clipboard) navigator.clipboard.writeText(URL_SERVER);
+    alert("URL Server disalin:\n" + URL_SERVER);
+  }
+
+  function muatUlangLevel(tombol) {
+    if (tombol) {
+      tombol.classList.add('btn-reloading');
+      tombol.innerHTML = "⏳ Memuat...";
+      setTimeout(function() {
+        tombol.classList.remove('btn-reloading');
+        tombol.innerHTML = "🔄 Muat Ulang";
+      }, 2000);
+    }
+
+    var wadah = document.getElementById('wadahLevel');
+    wadah.innerHTML = '<p style="color: var(--muted);">Mengambil data level...</p>';
+
+    fetch('./sonolus/levels/list?t=' + Date.now())
+      .then(function(res) {
+        if (!res.ok) throw new Error('404');
+        return res.json();
+      })
+      .then(function(data) {
+        if (!data.items || data.items.length === 0) {
+          wadah.innerHTML = '<p style="color: var(--muted);">Belum ada level di <code>sonolus/levels/list</code>.</p>';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < data.items.length; i++) {
+          var lvl = data.items[i];
+          html += '<div class="item-box">' +
+            '<span class="tag">LEVEL • Lv.' + (lvl.rating || '?') + '</span>' +
+            '<div style="font-weight:700;">' + lvl.title + '</div>' +
+            '<div style="font-size:0.8rem;color:var(--muted);">Artis: ' + (lvl.artists || '-') + '</div>' +
+            '<div style="font-size:0.8rem;color:var(--muted);">Charter: ' + lvl.author + '</div>' +
+            '</div>';
+        }
+        wadah.innerHTML = html;
+      })
+      .catch(function() {
+        wadah.innerHTML = '<p style="color: #f87171;">Belum ada file <code>sonolus/levels/list</code> di repositori.</p>';
+      });
+  }
+
+  function muatUlangItem(tombol) {
+    if (tombol) {
+      tombol.classList.add('btn-reloading');
+      tombol.innerHTML = "⏳ Memuat...";
+      setTimeout(function() {
+        tombol.classList.remove('btn-reloading');
+        tombol.innerHTML = "🔄 Muat Ulang Item";
+      }, 2000);
+    }
+
+    var kat = document.getElementById('pilihKategoriList').value;
+    var wadah = document.getElementById('wadahItem');
+    wadah.innerHTML = '<p style="color: var(--muted);">Mengambil data ' + kat + '...</p>';
+
+    fetch('./sonolus/' + kat + '/list?t=' + Date.now())
+      .then(function(res) {
+        if (!res.ok) throw new Error('404');
+        return res.json();
+      })
+      .then(function(data) {
+        if (!data.items || data.items.length === 0) {
+          wadah.innerHTML = '<p style="color: var(--muted);">Belum ada item di <code>sonolus/' + kat + '/list</code>.</p>';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < data.items.length; i++) {
+          var itm = data.items[i];
+          html += '<div class="item-box">' +
+            '<span class="tag tag-p">' + kat.toUpperCase() + '</span>' +
+            '<div style="font-weight:700;">' + itm.title + '</div>' +
+            '<div style="font-size:0.8rem;color:var(--muted);">Pembuat: ' + itm.author + '</div>' +
+            '</div>';
+        }
+        wadah.innerHTML = html;
+      })
+      .catch(function() {
+        wadah.innerHTML = '<p style="color: #f87171;">Belum ada file <code>sonolus/' + kat + '/list</code> di repositori.</p>';
+      });
+  }
+
+  function buatJsonLevel() {
+    var obj = {
+      item: {
+        name: document.getElementById('lvlName').value.trim() || "phichart-level-1",
+        version: 1,
+        rating: parseInt(document.getElementById('lvlRating').value) || 15,
+        title: document.getElementById('lvlTitle').value.trim() || "Untitled",
+        artists: document.getElementById('lvlArtists').value.trim() || "Unknown",
+        author: document.getElementById('lvlAuthor').value.trim() || "alfisonolus-prog",
+        tags: [],
+        engine: document.getElementById('lvlEngine').value.trim() || "phigros",
+        useSkin: { useDefault: true },
+        useBackground: { useDefault: true },
+        useEffect: { useDefault: true },
+        useParticle: { useDefault: true },
+        cover: { hash: "", url: document.getElementById('lvlCover').value.trim() || "/assets/cover.png" },
+        bgm: { hash: "", url: document.getElementById('lvlBgm').value.trim() || "/assets/bgm.mp3" },
+        data: { hash: "", url: document.getElementById('lvlData').value.trim() || "/assets/chart.gz" }
+      },
+      description: document.getElementById('lvlDesc').value.trim(),
+      actions: [],
+      hasCommunity: false,
+      leaderboards: [],
+      sections: []
+    };
+    document.getElementById('hasilJsonLevel').textContent = JSON.stringify(obj, null, 2);
+  }
+
+  function buatJsonItem() {
+    var itemData = {
+      name: document.getElementById('itmName').value.trim() || "phichart-item-1",
+      version: 1,
+      title: document.getElementById('itmTitle').value.trim() || "Untitled Item",
+      author: document.getElementById('itmAuthor').value.trim() || "alfisonolus-prog",
+      tags: [],
+      thumbnail: { hash: "", url: document.getElementById('itmThumb').value.trim() || "/assets/thumb.png" },
+      data: { hash: "", url: document.getElementById('itmData').value.trim() || "/assets/data.gz" }
+    };
+    var tex = document.getElementById('itmTexture').value.trim();
+    if (tex) itemData.texture = { hash: "", url: tex };
+
+    var obj = {
+      item: itemData,
+      description: document.getElementById('itmDesc').value.trim(),
+      actions: [],
+      hasCommunity: false,
+      leaderboards: [],
+      sections: []
+    };
+    document.getElementById('hasilJsonItem').textContent = JSON.stringify(obj, null, 2);
+  }
+
+  function salinTeks(idBox) {
+    var teks = document.getElementById(idBox).textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(teks);
+    alert("Kode JSON disalin!");
+  }
+
+  function unduhJson(idBox, idNama, defaultNama) {
+    var teks = document.getElementById(idBox).textContent;
+    var namaFile = document.getElementById(idNama).value.trim() || defaultNama;
+    var blob = new Blob([teks]
