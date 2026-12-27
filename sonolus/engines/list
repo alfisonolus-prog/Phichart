@@ -1,0 +1,78 @@
+{
+  "pageCount": 1,
+  "items": [
+    {
+      "name": "phigros",
+      "version": 13,
+      "title": "Phigros",
+      "subtitle": "Sonolus Phigros Engine",
+      "author": "Phigros",
+      "tags": [
+        {
+          "title": "phigros"
+        }
+      ],
+      "thumbnail": {
+        "hash": "SHA1_HASH_THUMBNAIL",
+        "url": "https://github.io"
+      },
+      "data": {
+        "hash": "SHA1_HASH_DATA",
+        "url": "https://github.io"
+      },
+      "configuration": {
+        "hash": "SHA1_HASH_CONFIG",
+        "url": "https://github.io"
+      },
+      "rom": {
+        "hash": "SHA1_HASH_ROM",
+        "url": "https://github.io"
+      },
+      "skin": {
+        "name": "phigros-skin",
+        "version": 4,
+        "title": "Phigros Skin",
+        "subtitle": "Default Skin",
+        "author": "Phigros",
+        "tags": [],
+        "thumbnail": { "hash": "...", "url": "https://github.io..." },
+        "data": { "hash": "...", "url": "https://github.io..." },
+        "texture": { "hash": "...", "url": "https://github.io..." }
+      },
+      "background": {
+        "name": "phigros-bg",
+        "version": 2,
+        "title": "Phigros Background",
+        "subtitle": "Default Background",
+        "author": "Phigros",
+        "tags": [],
+        "thumbnail": { "hash": "...", "url": "https://github.io..." },
+        "data": { "hash": "...", "url": "https://github.io..." },
+        "image": { "hash": "...", "url": "https://github.io..." },
+        "configuration": { "hash": "...", "url": "https://github.io..." }
+      },
+      "effect": {
+        "name": "phigros-sfx",
+        "version": 5,
+        "title": "Phigros SFX",
+        "subtitle": "Default Effect",
+        "author": "Phigros",
+        "tags": [],
+        "thumbnail": { "hash": "...", "url": "https://github.io..." },
+        "data": { "hash": "...", "url": "https://github.io..." },
+        "audio": { "hash": "...", "url": "https://github.io..." }
+      },
+      "particle": {
+        "name": "phigros-particle",
+        "version": 3,
+        "title": "Phigros Particle",
+        "subtitle": "Default Particle",
+        "author": "Phigros",
+        "tags": [],
+        "thumbnail": { "hash": "...", "url": "https://github.io..." },
+        "data": { "hash": "...", "url": "https://github.io..." },
+        "texture": { "hash": "...", "url": "https://github.io..." }
+      }
+    }
+  ]
+}
