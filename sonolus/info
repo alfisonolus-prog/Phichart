@@ -1,0 +1,45 @@
+{
+  "title": "Phichart",
+  "description": "Phigros Chart Server",
+  "buttons": [
+    {
+      "type": "level",
+      "title": "Levels"
+    },
+    {
+      "type": "playlist",
+      "title": "Playlists"
+    },
+    {
+      "type": "engine",
+      "title": "Phigros Engine",
+      "itemName": "phigros"
+    },
+    {
+      "type": "skin",
+      "title": "Skins"
+    },
+    {
+      "type": "background",
+      "title": "Backgrounds"
+    },
+    {
+      "type": "effect",
+      "title": "Effects"
+    },
+    {
+      "type": "particle",
+      "title": "Particles"
+    },
+    {
+      "type": "post",
+      "title": "Posts"
+    },
+    {
+      "type": "configuration"
+    }
+  ],
+  "configuration": {
+    "options": []
+  }
+}
