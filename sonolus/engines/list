@@ -1,0 +1,21 @@
+{
+  "pageCount": 1,
+  "items": [
+    {
+      "name": "phigros",
+      "version": 13,
+      "title": "Phigros",
+      "subtitle": "Sonolus Phigros Engine",
+      "author": "Phigros",
+      "tags": [
+        {
+          "title": "#phigros"
+        }
+      ],
+      "thumbnail": {
+        "hash": "ISI_HASH_THUMBNAIL",
+        "url": "https://github.io"
+      }
+    }
+  ]
+}
