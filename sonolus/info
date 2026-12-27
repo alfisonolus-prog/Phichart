@@ -1,0 +1,17 @@
+{
+  "title": "Phichart",
+  "description": "Phigros Chart Server",
+  "buttons": [
+    { "type": "level" },
+    { "type": "playlist" },
+    { "type": "engine" },
+    { "type": "skin" },
+    { "type": "background" },
+    { "type": "effect" },
+    { "type": "particle" },
+    { "type": "configuration" }
+  ],
+  "configuration": {
+    "options": []
+  }
+}
