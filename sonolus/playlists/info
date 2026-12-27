@@ -3,8 +3,8 @@
   "sections": [
     {
       "title": "Daftar Putar",
-      "icon": "daftar putar",
-      "itemType": "daftar putar",
+      "icon": "playlist",
+      "itemType": "playlist",
       "items": []
     }
   ]
