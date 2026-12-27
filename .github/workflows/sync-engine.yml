@@ -1,0 +1,93 @@
+name: Sync Phigros Engine
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Phichart repo
+        uses: actions/checkout@v4
+
+      - name: Fetch and format engine JSON
+        run: |
+          node -e '
+          const https = require("https");
+          const fs = require("fs");
+          const BASE = "https://github.io";
+
+          function get(url) {
+            return new Promise((resolve, reject) => {
+              https.get(url, (res) => {
+                if (res.statusCode !== 200) return reject(new Error("HTTP " + res.statusCode + " on " + url));
+                let data = "";
+                res.on("data", chunk => data += chunk);
+                res.on("end", () => resolve(JSON.parse(data)));
+              }).on("error", reject);
+            });
+          }
+
+          function fixUrls(obj) {
+            if (!obj || typeof obj !== "object") return;
+            for (const key of Object.keys(obj)) {
+              if (key === "url" && typeof obj[key] === "string" && obj[key].startsWith("/")) {
+                obj[key] = BASE + obj[key];
+              } else {
+                fixUrls(obj[key]);
+              }
+            }
+          }
+
+          (async () => {
+            const listData = await get(BASE + "/sonolus/engines/list");
+            const firstEngine = listData.items[0];
+            if (!firstEngine) throw new Error("Tidak ada engine ditemukan di list");
+
+            const detailData = await get(BASE + "/sonolus/engines/" + firstEngine.name);
+
+            // Atur tulisan kiri atas (#phigros) dan kanan atas (Phigros)
+            detailData.item.title = "Phigros";
+            detailData.item.author = "Phigros";
+            detailData.item.tags = [{ title: "#phigros" }];
+
+            // Lengkapi semua URL aset agar mengarah ke repo sonolus-engine-phigros
+            fixUrls(detailData);
+
+            // Siapkan struktur untuk sonolus/engines/list
+            const listOutput = {
+              pageCount: 1,
+              items: [
+                {
+                  name: detailData.item.name,
+                  version: detailData.item.version,
+                  title: detailData.item.title,
+                  subtitle: detailData.item.subtitle,
+                  author: detailData.item.author,
+                  tags: detailData.item.tags,
+                  thumbnail: detailData.item.thumbnail
+                }
+              ]
+            };
+
+            fs.mkdirSync("sonolus/engines", { recursive: true });
+            fs.writeFileSync("sonolus/engines/list", JSON.stringify(listOutput, null, 2));
+            fs.writeFileSync("sonolus/engines/" + detailData.item.name, JSON.stringify(detailData, null, 2));
+            console.log("Berhasil sinkronisasi engine:", detailData.item.name);
+          })();
+          '
+
+      - name: Commit and push updated engine files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add sonolus/engines
+          git diff --staged --quiet || git commit -m "Auto-sync Phigros engine"
+          git push
