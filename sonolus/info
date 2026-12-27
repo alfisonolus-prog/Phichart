@@ -1,0 +1,42 @@
+{
+  "title": "Phichart",
+  "description": "Phigros Chart Server",
+  "hasAuthentication": false,
+  "hasMultiplayer": false,
+  "buttons": [
+    { "type": "level" },
+    { "type": "playlist" },
+    { "type": "engine" },
+    { "type": "skin" },
+    { "type": "background" },
+    { "type": "effect" },
+    { "type": "particle" }
+  ],
+  "levels": { "items": [] },
+  "playlists": { "items": [] },
+  "engines": {
+    "items": [
+      {
+        "name": "phigros",
+        "version": 13,
+        "title": "Phigros",
+        "subtitle": "Sonolus Phigros Engine",
+        "author": "Phigros",
+        "tags": [
+          {
+            "title": "#phigros"
+          }
+        ],
+        "thumbnail": {
+          "hash": "ISI_HASH_THUMBNAIL",
+          "url": "https://github.io"
+        }
+      }
+    ]
+  },
+  "skins": { "items": [] },
+  "backgrounds": { "items": [] },
+  "effects": { "items": [] },
+  "particles": { "items": [] },
+  "posts": { "items": [] }
+}
